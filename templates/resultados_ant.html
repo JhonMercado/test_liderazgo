@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Resultados</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#2563EB;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border:1px solid lightgray;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Resultados</h1>
+
+<h3>Total participantes: {{cantidad}}</h3>
+
+<p>Promedio Acción Dinámica: {{promedio_accion}}</p>
+<p>Promedio Poder Personal: {{promedio_poder}}</p>
+<p>Promedio Interacción Personal: {{promedio_interaccion}}</p>
+<p>Promedio Trabajo en Equipo: {{promedio_equipo}}</p>
+
+<br>
+
+<a href="/exportar/excel">
+<button>Excel</button>
+</a>
+
+<a href="/exportar/csv">
+<button>CSV</button>
+</a>
+
+<a href="/exportar/json">
+<button>JSON</button>
+</a>
+
+<br><br>
+
+<table>
+
+<tr>
+<th>Nombre</th>
+<th>Acción</th>
+<th>Poder</th>
+<th>Interacción</th>
+<th>Equipo</th>
+<th>Total</th>
+<th>Fecha</th>
+</tr>
+
+{% for x in datos %}
+
+<tr>
+
+<td>{{x.nombre}}</td>
+<td>{{x.conteoacciondinamica}}</td>
+<td>{{x.conteopoderpersonal}}</td>
+<td>{{x.conteointeraccionpersonal}}</td>
+<td>{{x.conteotrabajoequipoplanificacion}}</td>
+<td>{{x.total}}</td>
+<td>{{x.fecha}}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

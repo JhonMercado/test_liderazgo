@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test de Estilos de Liderazgo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628;
+    --blue-deep: #0D2B5E;
+    --blue-mid: #1A4BA8;
+    --blue-bright: #2563EB;
+    --blue-accent: #3B82F6;
+    --blue-light: #93C5FD;
+    --blue-pale: #DBEAFE;
+    --white: #FFFFFF;
+    --off-white: #F0F6FF;
+    --text-muted: #6B8CC4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--blue-deep) 60%, var(--blue-mid) 100%);
+    padding: 48px 20px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,130,246,0.25) 0%, transparent 70%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.2) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(59,130,246,0.2);
+    border: 1px solid rgba(59,130,246,0.4);
+    color: var(--blue-light);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 9vw, 64px);
+    line-height: 1;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--white) 30%, var(--blue-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 10px;
+  }
+  .hero p {
+    color: var(--blue-light);
+    font-size: 14px;
+    font-weight: 300;
+    max-width: 340px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap {
+    background: rgba(255,255,255,0.05);
+    padding: 16px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(59,130,246,0.2);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-accent));
+    border-radius: 4px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* SECTIONS */
+  .section {
+    margin: 20px 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(26,75,168,0.15) 0%, rgba(10,22,40,0.6) 100%);
+    border: 1px solid rgba(59,130,246,0.18);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
+
+  .section-header {
+    padding: 18px 20px 14px;
+    background: linear-gradient(135deg, rgba(37,99,235,0.3) 0%, rgba(13,43,94,0.6) 100%);
+    border-bottom: 1px solid rgba(59,130,246,0.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(37,99,235,0.4);
+  }
+  .section-title-wrap h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1.5px;
+    color: var(--white);
+  }
+  .section-title-wrap span {
+    font-size: 11px;
+    color: var(--blue-light);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+  }
+  .section-score {
+    margin-left: auto;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    border-radius: 10px;
+    padding: 6px 12px;
+    text-align: center;
+    min-width: 52px;
+  }
+  .section-score .score-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    color: var(--blue-accent);
+    line-height: 1;
+  }
+  .section-score .score-max {
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* QUESTIONS */
+  .question {
+    padding: 14px 18px;
+    border-bottom: 1px solid rgba(59,130,246,0.08);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: background 0.2s;
+  }
+  .question:last-child { border-bottom: none; }
+  .question:active { background: rgba(59,130,246,0.07); }
+
+  .q-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    color: var(--blue-accent);
+    min-width: 22px;
+    margin-top: 2px;
+    opacity: 0.7;
+  }
+  .q-text {
+    flex: 1;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: rgba(255,255,255,0.88);
+    font-weight: 300;
+  }
+  .q-buttons {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-yn {
+    width: 44px; height: 28px;
+    border-radius: 7px;
+    border: 1.5px solid rgba(59,130,246,0.25);
+    background: rgba(255,255,255,0.04);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-yn:active { transform: scale(0.93); }
+
+  .btn-yn.si.active {
+    background: linear-gradient(135deg, #16A34A, #15803D);
+    border-color: #16A34A;
+    color: white;
+    box-shadow: 0 2px 10px rgba(22,163,74,0.4);
+  }
+  .btn-yn.no.active {
+    background: linear-gradient(135deg, #DC2626, #B91C1C);
+    border-color: #DC2626;
+    color: white;
+    box-shadow: 0 2px 10px rgba(220,38,38,0.35);
+  }
+  .btn-yn.si:not(.active):hover { border-color: #16A34A; color: #4ADE80; }
+  .btn-yn.no:not(.active):hover { border-color: #DC2626; color: #F87171; }
+
+  /* RESULTS PANEL */
+  .results-panel {
+    margin: 20px 16px 30px;
+    border-radius: 16px;
+    background: linear-gradient(160deg, rgba(13,43,94,0.9) 0%, rgba(10,22,40,0.95) 100%);
+    border: 1px solid rgba(59,130,246,0.3);
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px rgba(59,130,246,0.1);
+  }
+  .results-header {
+    padding: 20px 20px 16px;
+    background: linear-gradient(135deg, rgba(37,99,235,0.4), rgba(13,43,94,0.7));
+    border-bottom: 1px solid rgba(59,130,246,0.25);
+    text-align: center;
+  }
+  .results-header h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, var(--white), var(--blue-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .results-header p {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .results-grid {
+    padding: 18px;
+    display: grid;
+    gap: 10px;
+  }
+  .result-row {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgba(59,130,246,0.12);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .result-icon { font-size: 18px; }
+  .result-name {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.3;
+  }
+  .result-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 26px;
+    color: var(--blue-accent);
+    line-height: 1;
+  }
+  .result-bar-wrap {
+    width: 100%;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    margin-top: 8px;
+    overflow: hidden;
+  }
+  .result-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--blue-mid), var(--blue-accent));
+    transition: width 0.6s ease;
+  }
+
+  /* TOTAL */
+  .total-block {
+    margin: 6px 18px 18px;
+    background: linear-gradient(135deg, rgba(37,99,235,0.35), rgba(13,43,94,0.8));
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(59,130,246,0.4);
+    box-shadow: 0 4px 20px rgba(37,99,235,0.2);
+  }
+  .total-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--blue-light);
+    font-weight: 600;
+  }
+  .total-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    background: linear-gradient(135deg, var(--white) 40%, var(--blue-light));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 4px 0;
+  }
+  .total-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  /* RESET BTN */
+  .reset-btn {
+    display: block;
+    width: calc(100% - 32px);
+    margin: 0 16px 32px;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-mid));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(37,99,235,0.4);
+    transition: all 0.2s;
+  }
+  .reset-btn:active { transform: scale(0.97); opacity: 0.9; }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">Evaluación de Liderazgo</div>
+  <h1>TIPOS DE<br>LIDERAZGO</h1>
+  <p>Responde cada afirmación con honestidad. Selecciona SÍ si te identifica o NO si no aplica a ti.</p>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-label">
+    <span>PROGRESO</span>
+    <span id="progressText">0 / 40 respondidas</span>
+  </div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+</div>
+
+<div id="formContainer"></div>
+
+<div style="margin:20px;text-align:center">
+
+    <input
+        id="nombre"
+        placeholder="Nombre del participante"
+        style="
+            width:300px;
+            padding:15px;
+            border-radius:10px;
+            border:none;
+            font-size:16px;
+            margin-bottom:15px;
+        "
+    >
+
+    <br>
+
+    <button
+        onclick="guardarResultado()"
+        style="
+            padding:15px 30px;
+            background:#2563EB;
+            color:white;
+            border:none;
+            border-radius:10px;
+            cursor:pointer;
+            font-size:18px;
+        "
+    >
+        Guardar resultado
+    </button>
+
+</div>
+
+<div class="results-panel">
+  <div class="results-header">
+    <h3>RESULTADOS</h3>
+    <p>Puntaje por dimensión de liderazgo</p>
+  </div>
+  <div class="results-grid" id="resultsGrid"></div>
+  <div class="total-block">
+    <div class="total-label">Puntaje Total</div>
+    <div class="total-number" id="grandTotal">0</div>
+    <div class="total-sub">de 40 puntos posibles</div>
+  </div>
+</div>
+
+<button class="reset-btn" onclick="resetAll()">↺ REINICIAR EVALUACIÓN</button>
+
+<script>
+const sections = [
+  {
+    id: 'accion',
+    icon: '⚡',
+    title: 'LA ACCIÓN DINÁMICA',
+    subtitle: 'Impulso y decisión',
+    questions: [
+      'La gente me ve como una persona impulsiva en mi forma de ser.',
+      'Para evaluar el trabajo de su gente, el líder debe ver en qué hay progreso, y no prestar tanta atención al detalle de las actividades que hacen.',
+      'El líder debe fijar metas generales para su gente y confiar en que ellos las desarrollarán bien.',
+      'El líder debe pedir que su gente trace metas concretas y específicas, en vez de metas demasiado generales o indefinidas.',
+      'Normalmente no planifico mis actividades para más allá de una semana.',
+      'Las personas en mi tipo de trabajo suelen estar bien apagadas, por causa de su buena formación y de su contribución.',
+      'Las reuniones de grupo no deben ser informales, sino organizadas, y deben ir al grano.',
+      'Estoy convencido que actuar con rapidez es más importante que detenerse en una larga planificación.',
+      'La gente me ve como un líder serio y decidido en comparación con otros que trabajan en lo mismo que yo.',
+      'El líder debe dar su respaldo a sus trabajadores sólo cuando éstos tienen la razón.'
+    ]
+  },
+  {
+    id: 'poder',
+    icon: '👑',
+    title: 'EL PODER PERSONAL',
+    subtitle: 'Autoridad y control',
+    questions: [
+      'A menudo el líder deberá usar la autoridad de su posición para conseguir que su gente cumpla cuidadosamente con sus instrucciones.',
+      'El líder debe tomar el control en cualquier controversia que se presente.',
+      'El líder demanda de sus dirigidos que realicen su visión antes que la de ellos.',
+      'El líder tiene el derecho de demandar obediencia a sus deseos.',
+      'El líder debe exigir y presionar a los que rinden poco.',
+      'Cuanto más dirección y control imponga el líder sobre el grupo, mejor.',
+      'El líder debe ser crítico si observa una falta de calidad del trabajo de su gente.',
+      'El líder debe insistir en que su grupo cumpla a la letra con las rutinas regulares que él a su vez ha recibido.',
+      'El líder debe ocuparse de asignar tareas específicas a su gente.',
+      'Normalmente el líder debe dirigir con mano firme.'
+    ]
+  },
+  {
+    id: 'interaccion',
+    icon: '🤝',
+    title: 'LA INTERACCIÓN PERSONAL',
+    subtitle: 'Relaciones y empatía',
+    questions: [
+      'Las reuniones de grupo deben ser informales y conversaciones espontáneas.',
+      'El líder debe estar dispuesto a charlar con su gente y a aconsejarlos.',
+      'El líder debe ser amigo de los que dirige.',
+      'El líder debe participar de las mismas actividades que el resto del grupo.',
+      'Cuando mi gente me viene con sus problemas, yo les muestro mi comprensión, y les ofrezco mi consejo basado en mi propia experiencia.',
+      'Cuando se presenta un conflicto en el grupo, procuro arreglarlo hablando con los implicados en el problema.',
+      'Cuando no hay acuerdo entre grupo y líder, es el líder quien debe ceder.',
+      'El líder siempre debe poner la cara por lo que su gente hace.',
+      'Antes de pasar a la acción, el líder debe consultar y recibir la aprobación de su gente sobre asuntos importantes a decidir.',
+      'El líder no tiene que corregir las decisiones de otros, aunque entre éstas se le cuelen algunas malas.'
+    ]
+  },
+  {
+    id: 'equipo',
+    icon: '📋',
+    title: 'TRABAJO EN EQUIPO Y PLANIFICACIÓN',
+    subtitle: 'Colaboración y estrategia',
+    questions: [
+      'El líder debe saber que logrará tomar más y mejores decisiones si lo hace con su grupo de trabajo y en reuniones regulares.',
+      'Una lista de asuntos específicos a resolver hace de las reuniones algo realmente efectivo.',
+      'Las metas de grupo tienen más validez que las metas individuales.',
+      'Una tarea esencial del líder es planificar cuidadosa y detalladamente.',
+      'Considero que mi trabajo como líder es ordenado y bien planificado.',
+      'Enfrento mis proyectos de una manera muy sistemática, demarcando paso a paso lo que debo hacer y cómo hacerlo.',
+      'Considero que uso de tacto en mi trato con los que dirijo.',
+      'El líder debe pasar mucho tiempo planificando y organizando su trabajo.',
+      'Si alguien pregunta sobre el trabajo, le doy una respuesta clara y contundente.',
+      'El líder debe trabajar en recopilar todos los datos necesarios antes de tomar una decisión importante.'
+    ]
+  }
+];
+
+// State
+const answers = {};
+let totalAnswered = 0;
+
+function buildUI() {
+  const container = document.getElementById('formContainer');
+  const resultsGrid = document.getElementById('resultsGrid');
+  container.innerHTML = '';
+  resultsGrid.innerHTML = '';
+
+  sections.forEach(sec => {
+    // Build section
+    const div = document.createElement('div');
+    div.className = 'section';
+    div.innerHTML = `
+      <div class="section-header">
+        <div class="section-icon">${sec.icon}</div>
+        <div class="section-title-wrap">
+          <h2>${sec.title}</h2>
+          <span>${sec.subtitle}</span>
+        </div>
+        <div class="section-score" id="score-${sec.id}">
+          <div class="score-num" id="scoreNum-${sec.id}">0</div>
+          <div class="score-max">/ 10</div>
+        </div>
+      </div>
+    `;
+
+    sec.questions.forEach((q, qi) => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'question';
+      const key = `${sec.id}-${qi}`;
+      qDiv.innerHTML = `
+        <span class="q-number">${qi + 1}</span>
+        <span class="q-text">${q}</span>
+        <div class="q-buttons">
+          <button class="btn-yn si" onclick="setAnswer('${key}', true, this)">SÍ</button>
+          <button class="btn-yn no" onclick="setAnswer('${key}', false, this)">NO</button>
+        </div>
+      `;
+      div.appendChild(qDiv);
+    });
+
+    container.appendChild(div);
+
+    // Build result row
+    const row = document.createElement('div');
+    row.className = 'result-row';
+    row.id = `result-${sec.id}`;
+    row.innerHTML = `
+      <span class="result-icon">${sec.icon}</span>
+      <div style="flex:1">
+        <div class="result-name">${sec.title}</div>
+        <div class="result-bar-wrap"><div class="result-bar-fill" id="bar-${sec.id}" style="width:0%"></div></div>
+      </div>
+      <div class="result-val" id="rv-${sec.id}">0</div>
+    `;
+    resultsGrid.appendChild(row);
+  });
+}
+
+function setAnswer(key, value, btn) {
+  const [secId] = key.split('-');
+  const wasAnswered = answers.hasOwnProperty(key);
+  const wasSame = answers[key] === value;
+
+  // Deselect if same button
+  if (wasSame) {
+    delete answers[key];
+    btn.classList.remove('active');
+    if (!wasAnswered) return;
+    totalAnswered--;
+  } else {
+    if (!wasAnswered) totalAnswered++;
+    answers[key] = value;
+
+    // Update buttons UI
+    const qDiv = btn.closest('.question');
+    qDiv.querySelectorAll('.btn-yn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  updateScores();
+  updateProgress();
+}
+
+function updateScores() {
+  let grand = 0;
+  sections.forEach(sec => {
+    let score = 0;
+    sec.questions.forEach((_, qi) => {
+      const key = `${sec.id}-${qi}`;
+      if (answers[key] === true) score++;
+    });
+    document.getElementById('scoreNum-' + sec.id).textContent = score;
+    document.getElementById('rv-' + sec.id).textContent = score;
+    document.getElementById('bar-' + sec.id).style.width = (score / 10 * 100) + '%';
+    grand += score;
+  });
+  document.getElementById('grandTotal').textContent = grand;
+}
+
+function updateProgress() {
+  const total = 40;
+  const pct = (totalAnswered / total * 100).toFixed(0);
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${totalAnswered} / ${total} respondidas`;
+}
+
+function resetAll() {
+  if (!confirm('¿Seguro que deseas reiniciar todas las respuestas?')) return;
+  Object.keys(answers).forEach(k => delete answers[k]);
+  totalAnswered = 0;
+  document.querySelectorAll('.btn-yn.active').forEach(b => b.classList.remove('active'));
+  document.getElementById("nombre").value = "";
+
+  updateScores();
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+async function guardarResultado() {
+
+    let nombre = document.getElementById("nombre").value.trim();
+
+    if (nombre === "") {
+        alert("Debe escribir un nombre");
+        return;
+    }
+
+    let accion =
+        parseInt(document.getElementById("scoreNum-accion").innerText);
+
+    let poder =
+        parseInt(document.getElementById("scoreNum-poder").innerText);
+
+    let interaccion =
+        parseInt(document.getElementById("scoreNum-interaccion").innerText);
+
+    let equipo =
+        parseInt(document.getElementById("scoreNum-equipo").innerText);
+
+    let formData = new FormData();
+
+    formData.append("nombre", nombre);
+    formData.append("accion", accion);
+    formData.append("poder", poder);
+    formData.append("interaccion", interaccion);
+    formData.append("equipo", equipo);
+
+    try {
+
+        let respuesta = await fetch("/guardar", {
+            method: "POST",
+            body: formData
+        });
+
+        let datos = await respuesta.json();
+
+        if (respuesta.ok) {
+
+            alert("Resultado guardado correctamente");
+
+        }
+        else {
+
+            alert(datos.mensaje);
+
+        }
+
+    }
+    catch {
+
+        alert("Error guardando información");
+
+    }
+
+}
+
+buildUI();
+</script>
+</body>
+</html>

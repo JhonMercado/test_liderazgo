@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Resultados</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#2563EB;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border:1px solid lightgray;
+}
+
+tr:nth-child(even){
+background:#f2f2f2;
+}
+
+.btn-borrar{
+background:#DC2626;
+color:white;
+border:none;
+padding:6px 12px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.btn-borrar:hover{
+background:#B91C1C;
+}
+
+.btn-borrar-todo{
+background:#991B1B;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.btn-borrar-todo:hover{
+background:#7F1D1D;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Resultados</h1>
+
+<h3>Total participantes: {{cantidad}}</h3>
+
+<p>Promedio Acción Dinámica: {{promedio_accion}}</p>
+<p>Promedio Poder Personal: {{promedio_poder}}</p>
+<p>Promedio Interacción Personal: {{promedio_interaccion}}</p>
+<p>Promedio Trabajo en Equipo: {{promedio_equipo}}</p>
+
+<br>
+
+<a href="/exportar/excel">
+<button>Excel</button>
+</a>
+
+<a href="/exportar/csv">
+<button>CSV</button>
+</a>
+
+<a href="/exportar/json">
+<button>JSON</button>
+</a>
+
+<button class="btn-borrar-todo" onclick="borrarTodo()">🗑 Borrar TODOS los datos</button>
+
+<br><br>
+
+<table>
+
+<tr>
+<th>Nombre</th>
+<th>Acción</th>
+<th>Poder</th>
+<th>Interacción</th>
+<th>Equipo</th>
+<th>Total</th>
+<th>Fecha</th>
+<th>Acciones</th>
+</tr>
+
+{% for x in datos %}
+
+<tr id="fila-{{x.id}}">
+
+<td>{{x.nombre}}</td>
+<td>{{x.conteoacciondinamica}}</td>
+<td>{{x.conteopoderpersonal}}</td>
+<td>{{x.conteointeraccionpersonal}}</td>
+<td>{{x.conteotrabajoequipoplanificacion}}</td>
+<td>{{x.total}}</td>
+<td>{{x.fecha}}</td>
+<td>
+<button class="btn-borrar" onclick="borrarUno({{x.id}}, '{{x.nombre}}')">Borrar</button>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<script>
+
+async function borrarUno(id, nombre) {
+
+    if (!confirm("¿Borrar el registro de \"" + nombre + "\"?")) return;
+
+    try {
+
+        let respuesta = await fetch("/borrar/" + id, {
+            method: "DELETE"
+        });
+
+        let datos = await respuesta.json();
+
+        if (respuesta.ok) {
+            document.getElementById("fila-" + id).remove();
+        } else {
+            alert(datos.mensaje);
+        }
+
+    } catch {
+        alert("Error al borrar el registro");
+    }
+
+}
+
+async function borrarTodo() {
+
+    if (!confirm("¿Seguro que deseas borrar TODOS los registros? Esta acción no se puede deshacer.")) return;
+
+    try {
+
+        let respuesta = await fetch("/borrar-todo", {
+            method: "DELETE"
+        });
+
+        let datos = await respuesta.json();
+
+        if (respuesta.ok) {
+            location.reload();
+        } else {
+            alert(datos.mensaje);
+        }
+
+    } catch {
+        alert("Error al borrar los registros");
+    }
+
+}
+
+</script>
+
+</body>
+</html>
